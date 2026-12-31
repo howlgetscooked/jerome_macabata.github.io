@@ -70,12 +70,24 @@
 
 <footer id="contact"><div class="wrap">
   <h2>Let's connect</h2>
-  <p>Open to questions, collaboration and opportunities. References available on request.</p>
+  <p>Looking for OJT opportunities in software development, cloud, or cybersecurity. Feel free to reach out for collaborations or project inquiries.</p>
   <div class="contacts">
-    <a href="mailto:jeromemacabata5@gmail.com"><strong>Email</strong><span>jeromemacabata5@gmail.com</span></a>
-    <a data-link="github"><strong>GitHub</strong><span>Add your link</span></a>
-    <a data-link="linkedin"><strong>LinkedIn</strong><span>Add your link</span></a>
-    <div><strong>Location</strong><span>Quezon City, Metro Manila</span></div>
+    <a href="mailto:jeromemacabata5@gmail.com">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2 0 8 5.5L20 6H4zm16 12V8.4l-8 5.5-8-5.5V18h16z"/></svg>
+      <div><strong>Email</strong><span>Send a message</span></div>
+    </a>
+    <a data-link="github" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      <div><strong>GitHub</strong><span>View repositories</span></div>
+    </a>
+    <a data-link="linkedin" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-2.5 14v-4.2c0-2.1-1.12-3.08-2.62-3.08-1.21 0-1.75.66-2.05 1.13v-.97H9.67c.03.65 0 7.12 0 7.12h2.16v-3.98c0-.21.02-.43.08-.58.17-.43.56-.87 1.22-.87.86 0 1.2.65 1.2 1.61V17h2.17zM7.11 8.8a1.26 1.26 0 1 0 0-2.52 1.26 1.26 0 0 0 0 2.52zM8.2 17V9.88H6.03V17H8.2z"/></svg>
+      <div><strong>LinkedIn</strong><span>Connect with me</span></div>
+    </a>
+    <div>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+      <div><strong>Location</strong><span>Quezon City, Metro Manila</span></div>
+    </div>
   </div>
 </div></footer>
 
@@ -130,7 +142,7 @@ all(".gallery").forEach(g=>{
 });
 all("[data-link]").forEach(a=>{
   const url=SITE[a.dataset.link];
-  if(url){a.href=url; a.querySelector("span").textContent=url.replace(/^https?:\/\/(www\.)?/,"");}
+  if(url){ a.href=url; }
 });
 </script>
 </body>

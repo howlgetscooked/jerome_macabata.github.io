@@ -24,6 +24,53 @@ h1, h2, h3, .title {
 }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
+/* Sticky Navigation Bar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(7, 30, 37, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+}
+.brand {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--on);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.brand span { color: #4c8dff; }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.nav-links a:hover {
+  color: var(--on);
+  background: rgba(255, 255, 255, 0.08);
+}
+[id] { scroll-margin-top: 76px; }
+
 /* Header with subtle cyber-grid pattern */
 .map-area {
   background:
@@ -255,7 +302,7 @@ details[open] .body {
   margin-top: 16px;
 }
 
-/* Footer & Contacts */
+/* Footer & Contacts with Icons */
 footer {
   background:
     linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
@@ -277,6 +324,9 @@ footer a { color: var(--on); overflow-wrap: anywhere; }
   margin-top: 24px;
 }
 .contacts > * {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   border: 2px solid #3d626c;
   border-radius: 8px;
   padding: 16px;
@@ -284,13 +334,23 @@ footer a { color: var(--on); overflow-wrap: anywhere; }
   background: rgba(255, 255, 255, 0.02);
   transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease);
 }
+.contacts .icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  fill: var(--dim);
+  transition: fill 0.25s var(--ease);
+}
 .contacts a[href]:hover {
   border-color: var(--on);
   background: rgba(255, 255, 255, 0.06);
   transform: translateY(-3px);
 }
+.contacts a[href]:hover .icon {
+  fill: var(--on);
+}
 .contacts strong, .contacts span { display: block; overflow-wrap: anywhere; }
-.contacts span { color: var(--dim); font-size: 0.95rem; }
+.contacts span { color: var(--dim); font-size: 0.9rem; }
 
 /* Lightbox Dialog */
 dialog {
@@ -355,75 +415,6 @@ dialog button:hover { opacity: 0.85; }
   .node:hover, .node[aria-pressed="true"] { transform: translateX(4px); }
   .body, .two { grid-template-columns: 1fr; gap: 8px; }
 }
-
-/* Accessibility: Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-/* Sticky Navigation Bar */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(7, 30, 37, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 14px 20px;
-}
-
-.brand {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--on);
-  text-decoration: none;
-  letter-spacing: 0.02em;
-}
-.brand span {
-  color: #4c8dff;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  color: var(--dim);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-  transition: color 0.2s var(--ease), background 0.2s var(--ease);
-}
-
-.nav-links a:hover {
-  color: var(--on);
-  background: rgba(255, 255, 255, 0.08);
-}
-
-
-[id] {
-  scroll-margin-top: 76px;
-}
-
-
 @media (max-width: 600px) {
   .nav-inner {
     flex-direction: column;
@@ -441,5 +432,15 @@ dialog button:hover { opacity: 0.85; }
     white-space: nowrap;
     padding: 6px 10px;
     font-size: 0.9rem;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
